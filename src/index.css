@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: 'JetBrains Mono', monospace;
+  --font-display: 'Rajdhani', sans-serif;
+
+  --background: 220 20% 2%;
+  --foreground: 190 30% 90%;
+  
+  --card: 220 20% 4%;
+  --card-foreground: 190 30% 90%;
+  
+  --popover: 220 20% 4%;
+  --popover-foreground: 190 30% 90%;
+  
+  --primary: 190 100% 50%;
+  --primary-foreground: 220 20% 2%;
+  
+  --secondary: 220 20% 8%;
+  --secondary-foreground: 190 100% 50%;
+  
+  --muted: 220 20% 6%;
+  --muted-foreground: 190 20% 60%;
+  
+  --accent: 120 100% 40%;
+  --accent-foreground: 220 20% 2%;
+  
+  --destructive: 0 100% 50%;
+  --destructive-foreground: 220 20% 2%;
+
+  --border: 190 50% 15%;
+  --input: 220 20% 8%;
+  --ring: 190 100% 50%;
+
+  --radius: 0rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased overflow-x-hidden;
+    font-family: var(--font-sans);
+    background-image: 
+      radial-gradient(circle at 2px 2px, rgba(0, 217, 255, 0.05) 1px, transparent 0);
+    background-size: 40px 40px;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-[0.2em] uppercase;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 15px rgba(0, 217, 255, 0.6);
+  }
+  
+  .box-glow {
+    box-shadow: 0 0 30px rgba(0, 217, 255, 0.05);
+  }
+
+  .gotham-grid {
+    background-image: linear-gradient(rgba(0, 217, 255, 0.05) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0, 217, 255, 0.05) 1px, transparent 1px);
+    background-size: 100px 100px;
+  }
+
+  .animate-scan {
+    animation: scan 4s linear infinite;
+  }
+
+  @keyframes scan {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(1000%); }
+  }
+
+  .tech-border {
+    @apply border border-primary/20 relative;
+  }
+
+  .tech-border::before {
+    content: '';
+    @apply absolute -top-px -left-px w-4 h-4 border-t-2 border-l-2 border-primary;
+  }
+
+  .tech-border::after {
+    content: '';
+    @apply absolute -bottom-px -right-px w-4 h-4 border-b-2 border-r-2 border-primary;
+  }
+}
+
+  .btn-gotham {
+    @apply relative px-8 py-3 bg-transparent border border-primary/40 text-primary font-bold tracking-[0.3em] uppercase transition-all duration-500 overflow-hidden;
+    font-family: var(--font-display);
+  }
+
+.btn-gotham:hover {
+  @apply border-primary text-white bg-primary/10 shadow-[0_0_20px_rgba(0,217,255,0.3)];
+}
+
+.btn-gotham::before {
+  content: '';
+  @apply absolute top-0 -left-full w-full h-full bg-gradient-to-r from-transparent via-primary/20 to-transparent transition-all duration-700;
+}
+
+.btn-gotham:hover::before {
+  @apply left-full;
+}
